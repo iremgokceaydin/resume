@@ -122,14 +122,24 @@
 
     /* ── LEFT COLUMN ── */
     .left {
-      padding: 0.28in 0.3in 0.28in 0.45in;
+      padding: 0.22in 0.3in 0.24in 0.45in;
       border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
     }
 
     /* ── RIGHT COLUMN ── */
     .right {
-      padding: 0.28in 0.36in 0.28in 0.28in;
+      padding: 0.22in 0.36in 0.24in 0.28in;
       background: #faf9f7;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Spare height goes between sections, so both columns end on the same line */
+    .job + .job,
+    .right .section-label:not(:first-child) {
+      margin-top: auto;
     }
 
     /* ── SECTION HEADINGS ── */
@@ -154,13 +164,10 @@
 
     /* ── EXPERIENCE ENTRY ── */
     .job {
-      margin-bottom: 0.12in;
-      padding-bottom: 0.12in;
+      padding-bottom: 0.1in;
     }
 
     .job:last-child {
-      border-bottom: none;
-      margin-bottom: 0;
       padding-bottom: 0;
     }
 
@@ -188,7 +195,7 @@
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      margin-bottom: 0.07in;
+      margin-bottom: 0.045in;
       justify-content: space-between;
     }
 
@@ -209,13 +216,13 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.04in;
+      gap: 0.025in;
     }
 
     .bullets li {
       font-size: 7.8pt;
       color: #333;
-      line-height: 1.42;
+      line-height: 1.32;
       padding-left: 0.85em;
       position: relative;
     }
@@ -415,6 +422,25 @@
       <!-- LEFT: EXPERIENCE -->
       <div class="left">
         <div class="section-label">Experience</div>
+
+        <!-- Netflix -->
+        <div class="job">
+          <div class="job-header">
+            <span class="company">Netflix</span>
+            <span class="period">07.2026 – Present</span>
+          </div>
+          <div class="role-line">
+            <span class="role">UI Engineer - Ads Creative Infrastructure</span>
+            <span class="location">New York, NY</span>
+          </div>
+          <ul class="bullets">
+            <li>Owning the new creative review module to comply with policy and certifications.</li>
+          </ul>
+          <div class="tools-row">
+            <span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span><span
+              class="tag">Figma</span><span class="tag">GraphQL</span><span class="tag">GenAI</span>
+          </div>
+        </div>
 
         <!-- IMDb -->
         <div class="job">
@@ -618,7 +644,7 @@
         </div>
 
         <!-- EDUCATION -->
-        <div class="section-label" style="margin-top: 0.42in;">Education</div>
+        <div class="section-label">Education</div>
 
         <div class="edu-entry">
           <div class="edu-school">Michigan State University</div>
@@ -661,7 +687,7 @@
         </div>
 
         <!-- ACTIVITIES -->
-        <div class="section-label" style="margin-top: 0.42in;">Activities</div>
+        <div class="section-label">Activities</div>
 
         <div class="activity">
           <div class="activity-title">Seattle Turkish Film Festival <span
